@@ -1,0 +1,8 @@
+<%@ page contentType="text/html;charset=UTF-8" %><%@ page import="java.util.*,com.amith.ems.model.Employee" %>
+<!DOCTYPE html><html><head><title>Employees</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"></head><body class="bg-light">
+<nav class="navbar navbar-dark bg-primary"><div class="container"><span class="navbar-brand">Employee Management</span><a class="btn btn-outline-light btn-sm" href="logout">Logout</a></div></nav>
+<main class="container py-4"><div class="d-flex justify-content-between mb-3"><div><h2>Employees</h2><p>Total employees: <%=request.getAttribute("count")%></p></div><a class="btn btn-primary" href="employee-form.jsp">Add employee</a></div>
+<form class="input-group mb-3" method="get"><input class="form-control" name="search" placeholder="Search name, email or department"><button class="btn btn-outline-primary">Search</button><a class="btn btn-outline-secondary" href="employees">Clear</a></form>
+<div class="table-responsive"><table class="table table-striped bg-white"><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Department</th><th>Salary</th><th>Actions</th></tr></thead><tbody>
+<% List<Employee> list=(List<Employee>)request.getAttribute("employees");if(list!=null)for(Employee e:list){%><tr><td><%=e.getId()%></td><td><%=e.getName()%></td><td><%=e.getEmail()%></td><td><%=e.getDepartment()%></td><td><%=e.getSalary()%></td><td><a class="btn btn-sm btn-warning" href="employees?action=edit&id=<%=e.getId()%>">Edit</a> <a class="btn btn-sm btn-danger" onclick="return confirm('Delete employee?')" href="employees?action=delete&id=<%=e.getId()%>">Delete</a></td></tr><%}%>
+</tbody></table></div></main></body></html>
